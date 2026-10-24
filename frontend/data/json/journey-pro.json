@@ -1,5 +1,15 @@
 [
     {
+        "id": "rooftop-energy-hired",
+        "title": "Full Stack Engineer — Rooftop Energy",
+        "excerpt": "Building investor-facing features like holdings, payouts and documents, and turning live solar data from inverters and on-site hardware into charts and maps. Working across a Django and React/TypeScript stack joined by a typed OpenAPI contract, alongside product, engineering and hardware teams in bi-weekly sprints.",
+        "date": "2026-09-16",
+        "meta": "Rooftop Energy · Greater Kuala Lumpur",
+        "image": null,
+        "imageAlt": null,
+        "url": "https://www.linkedin.com/company/rooftop-my/"
+    },
+    {
         "id": "data-viz-project",
         "title": "The AI Boom or the Human Bust? — Data Visualization Project",
         "excerpt": "Built a D3.js scrollytelling experience exploring AI's dual impact on economic growth and workforce disruption. Integrated multiple coordinated visualizations with smooth transitions and a narrative-driven structure.",

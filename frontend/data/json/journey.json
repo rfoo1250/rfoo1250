@@ -1,5 +1,15 @@
 [
     {
+        "id": "rooftop-energy-hired",
+        "title": "Started Full Time at Rooftop Energy!",
+        "excerpt": "I am happy to share that I have started my first full time job as a Full Stack Engineer at Rooftop Energy! I build applications for investors and solar contractors alike. I get to work on both the backend and the frontend, alongside product, engineering and hardware teams.",
+        "date": "2026-09-16",
+        "meta": "Rooftop Energy · Greater Kuala Lumpur",
+        "image": null,
+        "imageAlt": null,
+        "url": "https://www.linkedin.com/company/rooftop-my/"
+    },
+    {
         "id": "photo-quick-sorter-project",
         "title": "Small project for Quick Sorting your Photos",
         "excerpt": "I have years of accumulated photos on my phone, and I wanted to build a simple project that can help me quickly sort them to organized files, labelling them by year and place. So I built a simple project called Photo Quick Sorter that takes in a folder of photos and allows you to quickly sort through them by keybinds or buttons.",
