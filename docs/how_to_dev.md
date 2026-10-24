@@ -1,8 +1,10 @@
 # Quick start
+All helper scripts live in `scripts/`: `setup`, `compile-sass` and `update-deps`, each as `.sh` and `.bat`.
+
 Needs Node.js (npm) and Python 3. From the repo root:
 ```sh
-./setup.sh    # Mac / Linux / Git Bash
-setup.bat     # Windows cmd
+./scripts/setup.sh    # Mac / Linux / Git Bash
+scripts\setup.bat     # Windows cmd
 ```
 This installs frontend and backend deps, creates `backend/.env` from `.env.example` (fill it in), and compiles Sass. Then:
 ```sh
@@ -20,11 +22,20 @@ It uses Render (free tier). Express contact-form API (`backend/server.js`) that 
 # Sass
 Edit the `.scss` files, never `css/style.css`, then recompile from the repo root:
 ```sh
-./compile-sass.sh    # Mac / Linux / Git Bash
-compile-sass.bat     # Windows cmd
+./scripts/compile-sass.sh    # Mac / Linux / Git Bash
+scripts\compile-sass.bat     # Windows cmd
 ```
 Both look for `sass` in `frontend/node_modules` (from setup), a `nodevenv/` in the repo root (gitignored), or on PATH (`brew install sass/sass/sass`, `choco install sass`, `npm i -g sass`).
 Watch mode, from `frontend/`: `npm run compile:scss`
+
+# Update dependencies
+From the repo root:
+```sh
+./scripts/update-deps.sh    # Mac / Linux / Git Bash
+scripts\update-deps.bat     # Windows cmd
+```
+Bumps frontend and backend deps to their latest versions (majors included), runs `npm install`, then recompiles Sass. Majors can break things, so review `git diff */package.json` and test before committing.
+To only check what's outdated, run `npm outdated` in `frontend/` or `backend/`.
 
 # Python local dev server
 From the repo root:
