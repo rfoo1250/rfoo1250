@@ -34,9 +34,9 @@ for (let i = 0; i < headerSmallMenuLinks.length; i++) {
 }
 
 // ---
-const headerLogoConatiner = document.querySelector('.header__logo-container')
+const headerLogoContainer = document.querySelector('.header__logo-container')
 
-headerLogoConatiner.addEventListener('click', (e) => {
+headerLogoContainer.addEventListener('click', (e) => {
 	if (e.target.closest('.header__version-toggle')) return;
 	// first nav link is always this page's own Home (differs per page/folder)
 	location.href = document.querySelector('.header__link').getAttribute('href')
@@ -215,16 +215,25 @@ function closeJourneyModal() {
 	if (!journeyModal || !journeyModal.open) return;
 	journeyModal.classList.remove("is-visible");
 	document.body.classList.remove("modal-open");
-	journeyModal.addEventListener("transitionend", function onEnd() {
-		journeyModal.removeEventListener("transitionend", onEnd);
+	// close on the dialog's own fade-out (children's transitionend bubbles
+	// up too), with a timeout in case no transition fires at all
+	let done = false;
+	function finish(e) {
+		if (done || (e && e.target !== journeyModal)) return;
+		done = true;
+		journeyModal.removeEventListener("transitionend", finish);
 		journeyModal.close();
-	}, { once: true });
+	}
+	journeyModal.addEventListener("transitionend", finish);
+	setTimeout(finish, 300);
 }
 
 if (journeyModal) {
 	// clicking anywhere in the popup closes it, except the action button
 	journeyModal.addEventListener("click", (e) => {
 		if (e.target.closest(".journey-card-action")) return;
+		// ignore clicks before the fade-in starts (e.g. a double click on a card)
+		if (!journeyModal.classList.contains("is-visible")) return;
 		closeJourneyModal();
 	});
 	// route the native Escape-to-close through the same fade-out
@@ -351,8 +360,7 @@ async function loadAndRenderPublications() {
 			: "";
 
 		// hanging indent works: first line flush, wrapped lines indented
-		let citation = `\u00a0${authorsHtml} (${pub.year}). ${pub.title}. <em>${pub.venue}</em>`;
-		if (pub.pages) citation += `, ${pub.pages}.`;
+		let citation = `\u00a0${authorsHtml} (${pub.year}). ${pub.title}. <em>${pub.venue}</em>${pub.pages ? `, ${pub.pages}` : ""}.`;
 
 		const text = document.createElement("p");
 		text.className = "publications-list__citation";
