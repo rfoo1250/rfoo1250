@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One-shot setup: installs frontend + backend deps, creates backend/.env, compiles Sass.
 set -e
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 command -v npm >/dev/null || { echo "npm not found: install Node.js first"; exit 1; }
 
 echo "== frontend deps (sass) =="
@@ -15,10 +15,10 @@ if [ ! -f backend/.env ]; then
 fi
 
 echo "== compile sass =="
-./compile-sass.sh
+./scripts/compile-sass.sh
 
 echo ""
 echo "Done. To run:"
 echo "  frontend: python3 -m http.server 8080    (then open http://localhost:8080)"
 echo "  backend:  cd backend && npm run dev"
-echo "  recompile sass after editing scss: ./compile-sass.sh"
+echo "  recompile sass after editing scss: ./scripts/compile-sass.sh"

@@ -1,7 +1,7 @@
 @echo off
 rem One-shot setup: installs frontend + backend deps, creates backend\.env, compiles Sass.
 setlocal
-cd /d "%~dp0"
+cd /d "%~dp0.."
 where npm >nul 2>nul || (echo npm not found: install Node.js first & exit /b 1)
 
 echo == frontend deps (sass) ==
@@ -19,10 +19,10 @@ if not exist backend\.env (
 )
 
 echo == compile sass ==
-call compile-sass.bat || exit /b 1
+call scripts\compile-sass.bat || exit /b 1
 
 echo.
 echo Done. To run:
 echo   frontend: python -m http.server 8080    (then open http://localhost:8080)
 echo   backend:  cd backend ^&^& npm run dev
-echo   recompile sass after editing scss: compile-sass.bat
+echo   recompile sass after editing scss: scripts\compile-sass.bat

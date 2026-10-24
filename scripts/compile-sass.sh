@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -e
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
 # Find a local sass: nodevenv (bin/ on Unix, Scripts/ on Windows/Git Bash),
 # then frontend/node_modules (installed by setup.sh), else PATH
@@ -11,7 +11,7 @@ elif [ -d "nodevenv/Scripts" ]; then
 elif [ -d "frontend/node_modules/.bin" ]; then
     export PATH="$PWD/frontend/node_modules/.bin:$PATH"
 fi
-command -v sass >/dev/null || { echo "sass not found: run ./setup.sh first, or install sass globally"; exit 1; }
+command -v sass >/dev/null || { echo "sass not found: run ./scripts/setup.sh first, or install sass globally"; exit 1; }
 
 cd frontend
 sass sass/main.scss css/style.css
