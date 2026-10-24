@@ -1,6 +1,6 @@
 'use strict';
 
-require('dotenv').config();
+require('dotenv').config({ quiet: true });
 
 const express    = require('express');
 const rateLimit  = require('express-rate-limit');
@@ -40,17 +40,18 @@ app.use(cors({
 // Cap payload size to prevent abuse
 app.use(express.json({ limit: '10kb' }));
 
-// 1 submission per IP per 10 seconds
+// 1 successful submission per IP per 10 seconds (failed ones, e.g. a typo'd email, don't count)
 const contactLimiter = rateLimit({
   windowMs: 10 * 1000,
   max: 1,
   standardHeaders: true,
   legacyHeaders: false,
+  skipFailedRequests: true,
   message: { error: 'Please wait 10 seconds before submitting again.' },
 });
 
 app.post('/contact', contactLimiter, async (req, res) => {
-  const { name, email, message, website } = req.body;
+  const { name, email, message, website } = req.body ?? {};
 
   // Honeypot: real users leave this blank; bots fill it
   if (website) {
@@ -96,6 +97,11 @@ app.post('/contact', contactLimiter, async (req, res) => {
 
 app.get('/ping', (_req, res) => {
   res.json({ ok: true });
+});
+
+// JSON instead of Express's HTML error page (malformed or oversized body)
+app.use((err, _req, res, _next) => {
+  res.status(err.status || 500).json({ error: 'Invalid request.' });
 });
 
 app.listen(PORT, () => {
