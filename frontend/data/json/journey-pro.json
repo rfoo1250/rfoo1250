@@ -21,8 +21,8 @@
     },
     {
         "id": "data-viz-project",
-        "title": "The AI Boom or the Human Bust? — Data Visualization Project",
-        "excerpt": "Built a D3.js scrollytelling experience exploring AI's dual impact on economic growth and workforce disruption. Integrated multiple coordinated visualizations with smooth transitions and a narrative-driven structure.",
+        "title": "Data Visualization Project: The AI Boom or the Human Bust?",
+        "excerpt": "Built a D3.js scrollytelling site on how AI drives economic growth while displacing workers. Several linked charts tell the story in order, with animated transitions between them.",
         "date": "2025-12-03",
         "meta": "Arizona State University · Tempe",
         "image": "frontend/assets/jpeg/data-viz-project.jpg",
@@ -32,7 +32,7 @@
     {
         "id": "cikm-25-paper-accepted",
         "title": "Research Paper Published at CIKM 2025",
-        "excerpt": "Co-authored a paper accepted at CIKM 2025, one of the top venues in data mining and information retrieval. Contributed to building the system behind the research, translating ideas from paper to working application.",
+        "excerpt": "Co-authored a paper accepted at CIKM 2025, a leading conference in data mining and information retrieval. Helped build the system behind the research, turning the paper's ideas into a working application.",
         "date": "2025-10-09",
         "meta": "Arizona State University · Tempe",
         "image": null,
@@ -41,8 +41,8 @@
     },
     {
         "id": "panopticon-ai-project",
-        "title": "Open-Source Contributor — Panopticon AI",
-        "excerpt": "Contributed to Panopticon AI, an open-source defense simulation platform, by improving system stability and resolving technical issues. Gained hands-on experience navigating and contributing to a production codebase.",
+        "title": "Open-Source Contributor to Panopticon AI",
+        "excerpt": "Fixed bugs and stability issues in Panopticon AI, an open-source defense simulation platform, and learned my way around a production codebase.",
         "date": "2025-09-09",
         "meta": null,
         "image": null,
@@ -52,7 +52,7 @@
     {
         "id": "CSE472-grader-hired",
         "title": "Course Grader — CSE472: Social Media Mining",
-        "excerpt": "Served as a course grader for CSE472: Social Media Mining at ASU, responsible for evaluating student assignments and delivering constructive feedback.",
+        "excerpt": "Graded assignments and wrote feedback for students in CSE472: Social Media Mining at ASU.",
         "date": "2025-08-21",
         "meta": "Arizona State University · Tempe",
         "image": null,
@@ -62,7 +62,7 @@
     {
         "id": "entering-dmml",
         "title": "Research Aide — Data Mining and Machine Learning Lab (DMML)",
-        "excerpt": "Joined the Data Mining and Machine Learning Lab at Arizona State University as a Research Aide, working alongside faculty and graduate researchers on applied machine learning projects.",
+        "excerpt": "Joined the Data Mining and Machine Learning Lab at Arizona State University as a Research Aide, working with faculty and graduate researchers on applied machine learning projects.",
         "date": "2025-06-23",
         "meta": "Arizona State University · Tempe",
         "image": "frontend/assets/png/dmml-logo.png",
@@ -72,7 +72,7 @@
     {
         "id": "cs-capstone-project",
         "title": "IntegrateQuad: AI Pathway Engine for Foreign-Trained Physicians",
-        "excerpt": "Led a Scrum-based team to build a full-stack recommendation engine helping immigrants navigate employment pathways in Canada. Built with React Native, Django, and PostgreSQL, with a custom scoring algorithm to deliver personalized career guidance.",
+        "excerpt": "Led a Scrum team building a full-stack recommendation engine that helps immigrants find employment pathways in Canada. Built with React Native, Django and PostgreSQL, with a custom scoring algorithm that tailors career guidance to each user.",
         "date": "2025-06-07",
         "meta": "Arizona State University · Tempe",
         "image": "frontend/assets/jpeg/capstone_prez.JPG",
@@ -81,8 +81,8 @@
     },
     {
         "id": "deans-list-spring-2025",
-        "title": "Dean's List — Spring 2025",
-        "excerpt": "Named to the Dean's List for academic excellence during the Spring 2025 semester. Achieved a GPA of 4.0 while balancing coursework and extracurriculars.",
+        "title": "Dean's List, Spring 2025",
+        "excerpt": "Made the Dean's List for Spring 2025 with a 4.0 GPA, alongside extracurriculars.",
         "date": "2025-06-02",
         "meta": "Arizona State University · Tempe",
         "image": null,
@@ -91,8 +91,8 @@
     },
     {
         "id": "volunteering-dmml",
-        "title": "Research Volunteer — Data Mining and Machine Learning Lab (DMML)",
-        "excerpt": "Contributed to geospatial data analysis and visualization projects at DMML using Google Earth Engine, supporting ongoing research efforts at the lab.",
+        "title": "Research Volunteer at the Data Mining and Machine Learning Lab (DMML)",
+        "excerpt": "Analyzed and visualized geospatial data in Google Earth Engine for research projects at DMML.",
         "date": "2025-02-01",
         "meta": "Arizona State University · Tempe",
         "image": "frontend/assets/png/gee_screenshot.PNG",
@@ -101,8 +101,8 @@
     },
     {
         "id": "deans-list-fall-2024",
-        "title": "Dean's List — Fall 2024",
-        "excerpt": "Named to the Dean's List for academic excellence during the Fall 2024 semester. Achieved a GPA of 4.0 while balancing coursework and extracurriculars.",
+        "title": "Dean's List, Fall 2024",
+        "excerpt": "Made the Dean's List for Fall 2024 with a 4.0 GPA, alongside extracurriculars.",
         "date": "2024-12-29",
         "meta": "Arizona State University · Tempe",
         "image": null,
@@ -112,7 +112,7 @@
     {
         "id": "CSE310-ugta-hired",
         "title": "Undergraduate Teaching Assistant — CSE310: Data Structures and Algorithms",
-        "excerpt": "Served as an Undergraduate Teaching Assistant for CSE310: Data Structures and Algorithms at ASU, contributing to exam review, providing student feedback, and supporting course instruction.",
+        "excerpt": "Undergraduate Teaching Assistant for CSE310: Data Structures and Algorithms at ASU. Helped with exam reviews and teaching, and gave students feedback on their work.",
         "date": "2024-05-08",
         "meta": "Arizona State University · Tempe",
         "image": null,
@@ -121,8 +121,8 @@
     },
     {
         "id": "deans-list-fall-2023",
-        "title": "Dean's List — Fall 2023",
-        "excerpt": "Named to the Dean's List for academic excellence during the Fall 2023 semester. Achieved a GPA of 4.0 while balancing coursework and extracurriculars.",
+        "title": "Dean's List, Fall 2023",
+        "excerpt": "Made the Dean's List for Fall 2023 with a 4.0 GPA, alongside extracurriculars.",
         "date": "2023-12-29",
         "meta": "Arizona State University · Tempe",
         "image": null,
@@ -132,7 +132,7 @@
     {
         "id": "lss-hired",
         "title": "Technology Support Assistant — ASU Learning Support Services",
-        "excerpt": "First professional role at ASU Learning Support Services, supporting classroom technology operations and providing technical assistance to students and faculty.",
+        "excerpt": "My first job: supported classroom technology at ASU Learning Support Services and helped students and faculty with technical problems.",
         "date": "2023-10-01",
         "meta": "Arizona State University · Tempe",
         "image": "frontend/assets/png/LSS.PNG",
@@ -141,8 +141,8 @@
     },
     {
         "id": "deans-list-spring-2023",
-        "title": "Dean's List — Spring 2023",
-        "excerpt": "Named to the Dean's List for academic excellence during the Spring 2023 semester. Achieved a GPA of 4.0 while balancing coursework and extracurriculars.",
+        "title": "Dean's List, Spring 2023",
+        "excerpt": "Made the Dean's List for Spring 2023 with a 4.0 GPA, alongside extracurriculars.",
         "date": "2023-05-15",
         "meta": "Arizona State University · Tempe",
         "image": null,
@@ -151,8 +151,8 @@
     },
     {
         "id": "hackathon-win",
-        "title": "Devils Invent Hackathon — 1st Place, $10,000 Award",
-        "excerpt": "Developed an AI-powered emergency response system at ASU's 30-hour Devils Invent hackathon, placing first and earning a $10,000 prize. The project focused on improving public safety infrastructure and supporting first responders.",
+        "title": "1st Place and $10,000 at Devils Invent Hackathon",
+        "excerpt": "Built an AI emergency response system in 30 hours at ASU's Devils Invent hackathon, winning first place and $10,000. The system was aimed at first responders and public safety infrastructure.",
         "date": "2023-03-01",
         "meta": "Arizona State University · Tempe",
         "image": "frontend/assets/jpeg/winning-team.jpg",
@@ -161,8 +161,8 @@
     },
     {
         "id": "deans-list-fall-2022",
-        "title": "Dean's List — Fall 2022",
-        "excerpt": "Named to the Dean's List for academic excellence during the Fall 2022 semester. Achieved a GPA of 4.0 while balancing coursework and extracurriculars.",
+        "title": "Dean's List, Fall 2022",
+        "excerpt": "Made the Dean's List for Fall 2022 with a 4.0 GPA, alongside extracurriculars.",
         "date": "2022-12-29",
         "meta": "Arizona State University · Tempe",
         "image": null,
