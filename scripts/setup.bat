@@ -1,5 +1,5 @@
 @echo off
-rem One-shot setup: installs frontend + backend deps, creates backend\.env, compiles Sass.
+rem One-shot setup: installs frontend + backend deps, creates backend\.dev.vars, compiles Sass.
 setlocal
 cd /d "%~dp0.."
 where npm >nul 2>nul || (echo npm not found: install Node.js first & exit /b 1)
@@ -13,9 +13,9 @@ echo == backend deps ==
 cd backend
 call npm install || exit /b 1
 cd ..
-if not exist backend\.env (
-    copy backend\.env.example backend\.env >nul
-    echo Created backend\.env from .env.example - fill in RESEND_API_KEY, CONTACT_TO_EMAIL, ALLOWED_ORIGIN
+if not exist backend\.dev.vars (
+    copy backend\.dev.vars.example backend\.dev.vars >nul
+    echo Created backend\.dev.vars from .dev.vars.example - fill in RESEND_API_KEY, CONTACT_TO_EMAIL
 )
 
 echo == compile sass ==

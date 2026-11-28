@@ -1,0 +1,15 @@
+name = "contact"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://rfoo1250.github.io"
+
+# 1 request per IP per 10 s (10 and 60 are the only allowed periods)
+[[ratelimits]]
+name = "CONTACT_LIMITER"
+namespace_id = "1001"
+simple = { limit = 1, period = 10 }
+
+[dev]
+port = 6767

@@ -6,7 +6,7 @@ If a folder is not written or mentioned here, it is not important and can be ign
 The files on root are either entry points or meant to be there.
 
 # backend/
-Deployed on Render (free hosting). Contains the Node.js server (`server.js`), its `package.json`, and `.env.example` for environment variable reference.
+Contact-form API, deployed as a Cloudflare Worker (free). Code in `src/index.js`, config in `wrangler.toml`, local secrets template in `.dev.vars.example`, checks in `test.sh`.
 
 # docs/
 You’re here 🙂 This folder contains all the project’s documentation. No fancy stuff, no external storage — just clear, simple docs written in Markdown or plain text.

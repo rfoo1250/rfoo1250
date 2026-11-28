@@ -6,18 +6,36 @@ Needs Node.js (npm) and Python 3. From the repo root:
 ./scripts/setup.sh    # Mac / Linux / Git Bash
 scripts\setup.bat     # Windows cmd
 ```
-This installs frontend and backend deps, creates `backend/.env` from `.env.example` (fill it in), and compiles Sass. Then:
+This installs frontend and backend deps, creates `backend/.dev.vars` from `.dev.vars.example` (fill it in), and compiles Sass. Then:
 ```sh
 python3 -m http.server 8080      # frontend, from repo root (python on Windows), open http://localhost:8080
-cd backend && npm run dev        # backend, auto-restarts; npm start for plain
+cd backend && npm run dev        # backend (local Worker), auto-reloads
 ```
 
 # Backend
-It uses Render (free tier). Express contact-form API (`backend/server.js`) that sends mail via Resend (HTTP API, not SMTP — Render's free tier blocks outbound SMTP ports).
+Cloudflare Worker (free tier) at `https://contact.rfoo1250.workers.dev`. One endpoint, `POST /contact`, which validates the form and sends mail through Resend (`backend/src/index.js`). Config and the rate limit (1 submit per IP per 10 s) are in `backend/wrangler.toml`.
 
-1. `backend/.env` needs `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `ALLOWED_ORIGIN` (all required, server exits if missing). Get the API key from resend.com; sign up with the same address as `CONTACT_TO_EMAIL` since the unverified `onboarding@resend.dev` sender can only send to your own account email.
-2. Runs on `PORT` (default 3000). Test endpoints: `GET /ping`, `POST /contact`
-3. On Render: set `RESEND_API_KEY` (and the other env vars) in the dashboard's Environment tab, then redeploy.
+1. Secrets: `RESEND_API_KEY`, `CONTACT_TO_EMAIL`. Get the API key from resend.com; sign up with the same address as `CONTACT_TO_EMAIL` since the unverified `onboarding@resend.dev` sender can only send to your own account email.
+   - Local: in `backend/.dev.vars`, which also sets `ALLOWED_ORIGIN=http://localhost:8080`.
+   - Prod: `npx wrangler secret put RESEND_API_KEY` (same for `CONTACT_TO_EMAIL`), from `backend/`.
+2. Deploy from `backend/`: `npx wrangler login` once, then `npm run deploy`.
+3. Test: with `npm run dev` running and a fake `RESEND_API_KEY` in `.dev.vars` (so nothing is sent), run `./test.sh` (Git Bash on Windows). Dev runs on port 6767 (set in `wrangler.toml`); pass another base URL to test elsewhere, e.g. `./test.sh https://contact.rfoo1250.workers.dev`.
+4. To point the local frontend at the local Worker, temporarily set `contactEndpoint` in `frontend/config.js` to `http://localhost:6767/contact` and add that origin to `connect-src` in `index.html`.
+5. Logs: `npx wrangler tail`, or the Cloudflare dashboard.
+
+`POST /contact` takes a JSON body (max 10 KB). Any other path or method returns 404. Checks live in `backend/src/index.js`.
+
+| Field | Rule |
+|---|---|
+| `name` | required, 1–100 chars after trimming |
+| `email` | required, valid email |
+| `message` | required, 1–2000 chars after trimming |
+| `website` | honeypot, leave empty; if filled, replies success but sends nothing |
+
+```sh
+curl -X POST localhost:6767/contact -d '{"name":"Test","email":"test@example.com","message":"hello"}'
+```
+Replies `{"success":true,"message":"Your message has been sent!"}`, or `{"error":"..."}` with status 400 (bad input), 429 (rate limited) or 500 (send failed, e.g. fake key).
 
 # Sass
 Edit the `.scss` files, never `css/style.css`, then recompile from the repo root:

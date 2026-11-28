@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-shot setup: installs frontend + backend deps, creates backend/.env, compiles Sass.
+# One-shot setup: installs frontend + backend deps, creates backend/.dev.vars, compiles Sass.
 set -e
 cd "$(dirname "$0")/.."
 command -v npm >/dev/null || { echo "npm not found: install Node.js first"; exit 1; }
@@ -9,9 +9,9 @@ echo "== frontend deps (sass) =="
 
 echo "== backend deps =="
 (cd backend && npm install)
-if [ ! -f backend/.env ]; then
-    cp backend/.env.example backend/.env
-    echo "Created backend/.env from .env.example - fill in RESEND_API_KEY, CONTACT_TO_EMAIL, ALLOWED_ORIGIN"
+if [ ! -f backend/.dev.vars ]; then
+    cp backend/.dev.vars.example backend/.dev.vars
+    echo "Created backend/.dev.vars from .dev.vars.example - fill in RESEND_API_KEY, CONTACT_TO_EMAIL"
 fi
 
 echo "== compile sass =="

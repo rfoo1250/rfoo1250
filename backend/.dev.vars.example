@@ -1,0 +1,5 @@
+# Local secrets for `npm run dev`; prod uses `npx wrangler secret put <NAME>`
+RESEND_API_KEY=your-resend-api-key
+CONTACT_TO_EMAIL=you@example.com
+# Overrides wrangler.toml so the local frontend can call the local Worker
+ALLOWED_ORIGIN=http://localhost:8080

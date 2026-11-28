@@ -1,0 +1,4 @@
+.dev.vars
+.wrangler/
+# root .gitignore ignores TEST* (case-insensitive on Mac/Windows)
+!test.sh
