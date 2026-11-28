@@ -1,5 +1,15 @@
 [
     {
+        "id": "rooftop-energy-first-automation-workshop",
+        "title": "Rooftop Energy x Dyna Automation Workshop",
+        "excerpt": "Led a team of 3 at my first automation workshop, using Claude Code to automate our daily workflows and cut down on manual work.",
+        "date": "2026-10-16",
+        "meta": "Rooftop Energy · Dyna · Greater Kuala Lumpur",
+        "image": "frontend/assets/jpeg/rooftop-dyna-first-odyssey-group-photo.jpeg",
+        "imageAlt": "Rooftop Energy x Dyna automation workshop group photo",
+        "url": "https://www.linkedin.com/posts/rooftop-my_rooftopenergy-energyops-teamculture-activity-7518867639776030720--gXk"
+    },
+    {
         "id": "rooftop-energy-hired",
         "title": "Full Stack Engineer — Rooftop Energy",
         "excerpt": "Building investor-facing features like holdings, payouts and documents, and turning live solar data from inverters and on-site hardware into charts and maps. Working across a Django and React/TypeScript stack joined by a typed OpenAPI contract, alongside product, engineering and hardware teams in bi-weekly sprints.",

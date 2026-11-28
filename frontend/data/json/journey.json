@@ -1,5 +1,15 @@
 [
     {
+        "id": "rooftop-energy-first-automation-workshop",
+        "title": "First Automation Workshop: Rooftop Energy x Dyna",
+        "excerpt": "Had a great time at my first automation workshop for Rooftop Energy x Dyna! I led a team of 3 in using Claude Code to automate our daily workflows, so the work gets done faster with less manual effort and less to keep in our heads.",
+        "date": "2026-10-16",
+        "meta": "Rooftop Energy · Dyna · Greater Kuala Lumpur",
+        "image": "frontend/assets/jpeg/rooftop-dyna-first-odyssey-group-photo.jpeg",
+        "imageAlt": "First Automation Workshop: Rooftop Energy x Dyna",
+        "url": "https://www.linkedin.com/posts/rooftop-my_rooftopenergy-energyops-teamculture-activity-7518867639776030720--gXk"
+    },
+    {
         "id": "rooftop-energy-hired",
         "title": "Started Full Time at Rooftop Energy!",
         "excerpt": "I am happy to share that I have started my first full time job as a Full Stack Engineer at Rooftop Energy! I build applications for investors and solar contractors alike. I get to work on both the backend and the frontend, alongside product, engineering and hardware teams.",
