@@ -1,6 +1,6 @@
 # Plan: move the contact backend from Render to a Cloudflare Worker
 
-**Status (2026-11-27):** steps 1–3 done in code (Worker name `contact`, URL `https://contact.rfoo1250.workers.dev`, local dev on port 6767). Account, subdomain and Wrangler login done. **Paused at step 4:** `CONTACT_TO_EMAIL` is set (confirmed with `npx wrangler secret list`); `RESEND_API_KEY` is still missing while you get the key. Left: steps 4–6, then the cutover. Delete this file once Render is gone.
+**Status (2026-11-27):** steps 1–3 done in code (Worker name `contact`, URL `https://contact.rfoo1250.workers.dev`, local dev on port 6969). Account, subdomain and Wrangler login done. **Paused at step 4:** `CONTACT_TO_EMAIL` is set (confirmed with `npx wrangler secret list`); `RESEND_API_KEY` is still missing while you get the key. Left: steps 4–6, then the cutover. Delete this file once Render is gone.
 
 **Why:** the backend is one stateless endpoint (`POST /contact` → Resend). Render's free tier sleeps, so the first submit after idle waits 30–60 s, and the frontend pings `/ping` on every page load to wake it. A Worker has no cold start, costs nothing (100k requests/day free), and removes the ping.
 

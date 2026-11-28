@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Checks the Worker's responses. Run `npm run dev` first, with a fake
 # RESEND_API_KEY in .dev.vars so nothing is sent (valid submits then return 500).
-# Usage: ./test.sh [base-url]   (default http://localhost:6767)
-URL="${1:-http://localhost:6767}/contact"
+# Usage: ./test.sh [base-url]   (default http://localhost:6969)
+URL="${1:-http://localhost:6969}/contact"
 fail=0
 
 check() { # name, expected status, curl args...

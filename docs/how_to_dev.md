@@ -19,8 +19,8 @@ Cloudflare Worker (free tier) at `https://contact.rfoo1250.workers.dev`. One end
    - Local: in `backend/.dev.vars`, which also sets `ALLOWED_ORIGIN=http://localhost:8080`.
    - Prod: `npx wrangler secret put RESEND_API_KEY` (same for `CONTACT_TO_EMAIL`), from `backend/`.
 2. Deploy from `backend/`: `npx wrangler login` once, then `npm run deploy`.
-3. Test: with `npm run dev` running and a fake `RESEND_API_KEY` in `.dev.vars` (so nothing is sent), run `./test.sh` (Git Bash on Windows). Dev runs on port 6767 (set in `wrangler.toml`); pass another base URL to test elsewhere, e.g. `./test.sh https://contact.rfoo1250.workers.dev`.
-4. To point the local frontend at the local Worker, temporarily set `contactEndpoint` in `frontend/config.js` to `http://localhost:6767/contact` and add that origin to `connect-src` in `index.html`.
+3. Test: with `npm run dev` running and a fake `RESEND_API_KEY` in `.dev.vars` (so nothing is sent), run `./test.sh` (Git Bash on Windows). Dev runs on port 6969 (set in `wrangler.toml`); pass another base URL to test elsewhere, e.g. `./test.sh https://contact.rfoo1250.workers.dev`.
+4. To point the local frontend at the local Worker, temporarily set `contactEndpoint` in `frontend/config.js` to `http://localhost:6969/contact` and add that origin to `connect-src` in `index.html`.
 5. Logs: `npx wrangler tail`, or the Cloudflare dashboard.
 
 `POST /contact` takes a JSON body (max 10 KB). Any other path or method returns 404. Checks live in `backend/src/index.js`.
@@ -33,7 +33,7 @@ Cloudflare Worker (free tier) at `https://contact.rfoo1250.workers.dev`. One end
 | `website` | honeypot, leave empty; if filled, replies success but sends nothing |
 
 ```sh
-curl -X POST localhost:6767/contact -d '{"name":"Test","email":"test@example.com","message":"hello"}'
+curl -X POST localhost:6969/contact -d '{"name":"Test","email":"test@example.com","message":"hello"}'
 ```
 Replies `{"success":true,"message":"Your message has been sent!"}`, or `{"error":"..."}` with status 400 (bad input), 429 (rate limited) or 500 (send failed, e.g. fake key).
 

@@ -12,4 +12,4 @@ namespace_id = "1001"
 simple = { limit = 1, period = 10 }
 
 [dev]
-port = 6767
+port = 6969
