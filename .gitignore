@@ -11,7 +11,7 @@ original/
 OLD_*
 TEST*
 *DRAFT*
-
+*.DS_Store
 
 # template ones below lmao
 # Created by https://www.toptal.com/developers/gitignore/api/node
