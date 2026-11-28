@@ -1460,4 +1460,15 @@ html.is-switching::before {
   text-transform: uppercase;
 }
 
+html.is-switching,
+html.page-switching-lock {
+  background: #fff;
+  scrollbar-color: transparent transparent;
+}
+html.is-switching::-webkit-scrollbar-thumb, html.is-switching::-webkit-scrollbar-thumb:hover,
+html.page-switching-lock::-webkit-scrollbar-thumb,
+html.page-switching-lock::-webkit-scrollbar-thumb:hover {
+  background-color: transparent;
+}
+
 /*# sourceMappingURL=style.css.map */

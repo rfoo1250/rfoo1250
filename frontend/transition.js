@@ -2,6 +2,7 @@
   var SWITCH_KEY = 'page-switching';
   var DURATION = 650;
 
+  var root = document.documentElement; // gets page-switching-lock (hides scrollbar) while overlay covers the page
   var overlay = document.createElement('div');
   overlay.id = 'page-transition-overlay';
   overlay.innerHTML = '<span class="page-transition-overlay__text">Switching...</span>';
@@ -10,10 +11,11 @@
   if (isArriving) {
     sessionStorage.removeItem(SWITCH_KEY);
     overlay.classList.add('page-transition-overlay--visible', 'page-transition-overlay--no-transition');
+    root.classList.add('page-switching-lock');
   }
 
   document.body.appendChild(overlay);
-  document.documentElement.classList.remove('is-switching');
+  root.classList.remove('is-switching');
 
   if (isArriving) {
     void overlay.offsetWidth; // force reflow so no-transition state registers before enabling it
@@ -21,6 +23,9 @@
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
         overlay.classList.add('page-transition-overlay--departing');
+        overlay.addEventListener('transitionend', function () {
+          root.classList.remove('page-switching-lock');
+        }, { once: true });
       });
     });
   }
@@ -42,6 +47,7 @@
       void overlay.offsetWidth; // force reflow so snap commits before transition re-enables
       overlay.classList.remove('page-transition-overlay--no-transition');
       overlay.classList.add('page-transition-overlay--visible');
+      root.classList.add('page-switching-lock');
 
       var navigated = false;
       function goToPage() {

@@ -1,5 +1,6 @@
 @use '../abstracts/variables' as *;
 
+// Set by preload.js in <head> on arrival, so the page paints white before the overlay exists
 html.is-switching::before {
   content: '';
   position: fixed;
@@ -44,4 +45,17 @@ html.is-switching::before {
   color: #333;
   letter-spacing: 3px;
   text-transform: uppercase;
+}
+
+// The scrollbar is drawn above all page content, so the overlay can't cover it.
+// Keep its space (no layout shift) but paint it the overlay's white.
+html.is-switching,
+html.page-switching-lock {
+  background: #fff; // the scrollbar track shows the root background
+  scrollbar-color: transparent transparent;
+
+  &::-webkit-scrollbar-thumb,
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: transparent;
+  }
 }
