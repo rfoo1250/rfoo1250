@@ -775,7 +775,7 @@ textarea {
   display: flex;
   flex-direction: row;
   align-items: stretch;
-  gap: 1rem;
+  gap: 2.5rem;
   background: rgba(255, 255, 255, 0.9);
   padding: 3rem;
   border-radius: 12px;
@@ -845,20 +845,20 @@ textarea {
   align-items: center;
 }
 .journey__card-media {
-  flex: 0 0 180px;
-  width: 180px;
+  flex: 0 0 clamp(220px, 32%, 340px);
+  width: clamp(220px, 32%, 340px);
   aspect-ratio: 1.7777777778;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 8px;
-  overflow: hidden;
+  align-self: center;
+  min-height: 0;
+  position: relative;
 }
 .journey__card-media img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 8px;
 }
 .journey__card--no-media .journey__card-body {
   padding-right: 0;

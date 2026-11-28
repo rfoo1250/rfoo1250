@@ -516,7 +516,7 @@ $journey-container-padding: 4rem;
 $journey-container-padding-mobile: 1.5rem;
 $journey-container-top: 5rem;
 $journey-card-width: 90%;
-$journey-media-width: 180px;
+$journey-media-width: clamp(220px, 32%, 340px);
 $journey-media-aspect: math.div(16, 9);
 $journey-transition: 160ms ease;
 $journey-font-scale-title: 2.2rem;
@@ -565,7 +565,7 @@ $journey-meta-size: 1.4rem;
     display: flex;
     flex-direction: row;
     align-items: stretch;
-    gap: 1rem;
+    gap: 2.5rem;
     background: $journey-card-bg;
     padding: $journey-card-padding;
     border-radius: $journey-card-radius;
@@ -643,22 +643,27 @@ $journey-meta-size: 1.4rem;
       align-items: center;
     }
 
-    // media block (image)
+    // media block: fixed 16:9 slot; the image fits inside it uncropped and the
+    // rounded frame hugs the image, so text stays put whatever the image shape
     &-media {
       flex: 0 0 $journey-media-width;
       width: $journey-media-width;
       aspect-ratio: $journey-media-aspect;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 8px;
-      overflow: hidden;
+      align-self: center; // card stretches children, which overrides aspect-ratio
+      min-height: 0; // else a tall image grows the slot past 16:9
+      position: relative;
 
+      // Absolute so max-height: 100% resolves against the slot in every engine
+      // (Safari ignores % heights against an aspect-ratio height, and the image overflows).
+      // ponytail: max-* never upscales, so an image smaller than the slot shows at
+      // its own size; fine while thumbnails are small (~192px desktop, ~340px phone)
       img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        max-width: 100%;
+        max-height: 100%;
+        border-radius: 8px;
       }
     }
 
