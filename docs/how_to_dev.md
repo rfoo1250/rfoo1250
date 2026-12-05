@@ -1,3 +1,8 @@
+# Branches
+
+- `main` is the live site branch.
+- `dev` is the dedicated experimental branch. Keep it when cleaning up merged branches; delete it only when explicitly requested by name.
+
 # Quick start
 All helper scripts live in `scripts/`: `setup`, `compile-sass` and `update-deps`, each as `.sh` and `.bat`.
 
