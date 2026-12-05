@@ -492,7 +492,7 @@ html.anchor-animating {
 }
 @media only screen and (max-width: 37.5em) {
   .resume-preview {
-    height: 24rem;
+    height: clamp(14rem, 42vw, 21rem);
   }
 }
 .resume-preview:hover {

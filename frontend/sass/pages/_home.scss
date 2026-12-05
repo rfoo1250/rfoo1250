@@ -210,7 +210,7 @@
   }
 
   @include mixins.respond(phone) {
-    height: 24rem;
+    height: clamp(14rem, 42vw, 21rem);
   }
 
   &:hover {
