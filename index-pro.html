@@ -26,7 +26,10 @@
 		<div class="header__content">
 			<div class="header__logo-container">
 				<div class="header__logo-img-cont">
-					<img src="./frontend/assets/jpeg/headshot_main.jpg" alt="Foo's Headshot Image" class="header__logo-img" />
+					<picture>
+						<source srcset="./frontend/assets/jpeg/headshot_header.webp" type="image/webp" />
+						<img src="./frontend/assets/jpeg/headshot_main.jpg" width="150" height="150" alt="Foo's Headshot Image" class="header__logo-img" />
+					</picture>
 				</div>
 				<span class="header__logo-sub">Rui Heng Foo</span>
 			</div>
@@ -266,6 +269,7 @@
 
 	<script src="./frontend/config.js"></script>
 	<script src="./frontend/config-pro.js"></script>
+	<script src="./frontend/assets/generated/image-variants.js"></script>
 	<script src="./frontend/index.js"></script>
 	<script src="./frontend/transition.js"></script>
 </body>

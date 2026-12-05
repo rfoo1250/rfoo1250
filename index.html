@@ -26,7 +26,10 @@
 		<div class="header__content">
 			<div class="header__logo-container">
 				<div class="header__logo-img-cont">
-					<img src="./frontend/assets/jpeg/headshot_main.jpg" alt="Foo's Headshot Image" class="header__logo-img" />
+					<picture>
+						<source srcset="./frontend/assets/jpeg/headshot_header.webp" type="image/webp" />
+						<img src="./frontend/assets/jpeg/headshot_main.jpg" width="150" height="150" alt="Foo's Headshot Image" class="header__logo-img" />
+					</picture>
 				</div>
 				<span class="header__logo-sub">Rui Heng Foo</span>
 			</div>
@@ -244,12 +247,15 @@
 						</p>
 					</div>
 					<!-- change image here -->
-					<img
+					<picture data-image-preview="frontend/assets/png/amiya_arknights_doctor_babel_standing_together.png">
+						<source type="image/webp" srcset="./frontend/assets/generated/amiya-arknights-doctor-babel-standing-together-4694cda4-480.webp 480w, ./frontend/assets/generated/amiya-arknights-doctor-babel-standing-together-4694cda4-960.webp 960w" sizes="(max-width: 900px) 90vw, 360px" />
+						<img
 						src="./frontend/assets/png/amiya_arknights_doctor_babel_standing_together.png"
 						alt="Video Games"
 						class="hobbies__item-img"
-						loading="lazy"
+						loading="lazy" decoding="async" width="480" height="270"
 					/>
+					</picture>
 				</a>
 				<a href="./frontend/geography.html" class="hobbies__item">
 					<div class="hobbies__item-text">
@@ -258,12 +264,15 @@
 							I'm fascinated by maps, borders, and the stories behind them. Understanding how geography shapes politics, culture, and history gives me broader context for the world - and for the people in it.
 						</p>
 					</div>
-					<img
+					<picture data-image-preview="frontend/assets/png/87153-atlas-world-map.png">
+						<source type="image/webp" srcset="./frontend/assets/generated/87153-atlas-world-map-3f952d0a-480.webp 480w, ./frontend/assets/generated/87153-atlas-world-map-3f952d0a-960.webp 960w" sizes="(max-width: 900px) 90vw, 360px" />
+						<img
 						src="./frontend/assets/png/87153-atlas-world-map.png"
 						alt="Geography"
 						class="hobbies__item-img"
-						loading="lazy"
+						loading="lazy" decoding="async" width="480" height="236"
 					/>
+					</picture>
 				</a>
 				<a href="./frontend/military.html" class="hobbies__item">
 					<div class="hobbies__item-text">
@@ -272,12 +281,15 @@
 							Reading about historical campaigns and strategic doctrine feeds my interest in decision-making under pressure. The principles behind logistics, positioning, and resource management map surprisingly well onto engineering.
 						</p>
 					</div>
-					<img
+					<picture data-image-preview="frontend/assets/jpeg/hoi4_battleplan_demo.jpg">
+						<source type="image/webp" srcset="./frontend/assets/generated/hoi4-battleplan-demo-4bef7f66-480.webp 480w, ./frontend/assets/generated/hoi4-battleplan-demo-4bef7f66-960.webp 960w" sizes="(max-width: 900px) 90vw, 360px" />
+						<img
 						src="./frontend/assets/jpeg/hoi4_battleplan_demo.jpg"
 						alt="Military Strategy"
 						class="hobbies__item-img"
-						loading="lazy"
+						loading="lazy" decoding="async" width="480" height="270"
 					/>
+					</picture>
 				</a>
 			</div>
 		</div>
@@ -392,6 +404,7 @@
 	<dialog id="journeyModal" class="journey-modal"></dialog>
 
 	<script src="./frontend/config.js"></script>
+	<script src="./frontend/assets/generated/image-variants.js"></script>
 	<script src="./frontend/index.js"></script>
 	<script src="./frontend/transition.js"></script>
 </body>

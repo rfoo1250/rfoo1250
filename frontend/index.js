@@ -80,6 +80,30 @@ function buildMetaLine(card) {
 	return meta;
 }
 
+// Generated variants are optional: originals remain the fallback for older browsers.
+function createPreviewImage(source, alt, detail = false) {
+	const picture = document.createElement('picture')
+	const variants = window.IMAGE_VARIANTS && window.IMAGE_VARIANTS[source]
+	const img = document.createElement('img')
+	if (variants) {
+		const webp = document.createElement('source')
+		webp.type = 'image/webp'
+		webp.srcset = detail ? variants.detail.src
+			: variants.previews.map(image => `${image.src} ${image.width}w`).join(', ')
+		if (!detail) webp.sizes = '(max-width: 900px) 85vw, 340px'
+		picture.appendChild(webp)
+		const dimensions = detail ? variants.detail : variants.previews[0]
+		img.width = dimensions.width
+		img.height = dimensions.height
+	}
+	img.src = source
+	img.alt = alt || ''
+	img.decoding = 'async'
+	if (!detail) img.loading = 'lazy'
+	picture.appendChild(img)
+	return picture
+}
+
 function createCardNode(card) {
 	const wrapper = document.createElement("article");
 
@@ -137,12 +161,7 @@ function createCardNode(card) {
 	if (card.image) {
 		const media = document.createElement("div");
 		media.className = "journey__card-media";
-		const img = document.createElement("img");
-		img.setAttribute("src", card.image);
-		img.setAttribute("alt", card.imageAlt || "");
-		img.setAttribute("loading", "lazy");
-		// optional: set width/height attributes if you have them to help layout shift
-		media.appendChild(img);
+		media.appendChild(createPreviewImage(card.image, card.imageAlt));
 		wrapper.appendChild(media);
 	}
 
@@ -163,10 +182,7 @@ function openJourneyModal(card) {
 	if (card.image) {
 		const media = document.createElement("div");
 		media.className = "journey-modal__media";
-		const img = document.createElement("img");
-		img.setAttribute("src", card.image);
-		img.setAttribute("alt", card.imageAlt || "");
-		media.appendChild(img);
+		media.appendChild(createPreviewImage(card.image, card.imageAlt, true));
 		journeyModal.appendChild(media);
 	}
 
