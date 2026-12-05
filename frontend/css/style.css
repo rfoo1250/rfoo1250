@@ -1136,6 +1136,8 @@ html[data-version=pro] .contact__status:not(:empty) {
   box-shadow: 0 10px 100px rgba(0, 0, 0, 0.1);
 }
 .header__content {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   padding: 1rem 5rem;
@@ -1241,6 +1243,7 @@ html[data-version=pro] .contact__status:not(:empty) {
 }
 .header__version-toggle {
   position: relative;
+  z-index: 1;
   flex-shrink: 0;
   padding: 0.55rem 1.4rem;
   margin: auto 0 auto 1.5rem;
@@ -1262,6 +1265,7 @@ html[data-version=pro] .contact__status:not(:empty) {
 .header__version-toggle[data-tooltip]::after {
   content: attr(data-tooltip);
   position: absolute;
+  z-index: 1;
   top: calc(100% + 0.8rem);
   left: 50%;
   transform: translateX(-50%);
@@ -1316,6 +1320,7 @@ html[data-version=pro] .contact__status:not(:empty) {
   width: 100%;
 }
 .header__sm-menu {
+  z-index: 1;
   background: #fff;
   position: absolute;
   width: 100%;
@@ -1348,6 +1353,7 @@ html[data-version=pro] .contact__status:not(:empty) {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 2px;
+  transform-origin: right center;
   transition: color 0.3s, transform 0.2s ease;
 }
 .header__sm-menu-link a:hover {

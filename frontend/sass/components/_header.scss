@@ -12,6 +12,8 @@ $hover-scale: 1.08;
   box-shadow: 0 10px 100px rgba(0, 0, 0, 0.1);
 
   &__content {
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
     padding: 1rem 5rem;
@@ -111,6 +113,7 @@ $hover-scale: 1.08;
 
   &__version-toggle {
     position: relative;
+    z-index: 1;
     flex-shrink: 0;
     padding: 0.55rem 1.4rem;
     margin: auto 0 auto 1.5rem;
@@ -133,6 +136,7 @@ $hover-scale: 1.08;
     &[data-tooltip]::after {
       content: attr(data-tooltip);
       position: absolute;
+      z-index: 1;
       top: calc(100% + 0.8rem);
       left: 50%;
       transform: translateX(-50%);
@@ -188,6 +192,7 @@ $hover-scale: 1.08;
   }
 
   &__sm-menu {
+    z-index: 1;
     background: #fff;
     position: absolute;
     width: 100%;
@@ -221,6 +226,7 @@ $hover-scale: 1.08;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 2px;
+      transform-origin: right center;
       transition: color .3s, transform .2s ease;
 
       &:hover {
