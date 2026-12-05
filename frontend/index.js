@@ -1,3 +1,19 @@
+// Keep native anchor navigation aligned with the fixed header at every size.
+// The mobile dropdown is outside this bar and must not increase the offset.
+const headerBar = document.querySelector('.header__content')
+const updateHeaderOffset = () => {
+	document.documentElement.style.setProperty(
+		'--header-height', `${headerBar.getBoundingClientRect().height}px`
+	)
+}
+updateHeaderOffset()
+if ('ResizeObserver' in window) {
+	const headerResizeObserver = new ResizeObserver(updateHeaderOffset)
+	headerResizeObserver.observe(headerBar)
+} else {
+	window.addEventListener('resize', updateHeaderOffset)
+}
+
 // ---
 const hamMenuBtn = document.querySelector('.header__main-ham-menu-cont')
 const smallMenu = document.querySelector('.header__sm-menu')
@@ -237,6 +253,10 @@ function closeJourneyModal() {
 		journeyModal.removeEventListener("transitionend", finish);
 		journeyModal.close();
 	}
+	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		finish();
+		return;
+	}
 	journeyModal.addEventListener("transitionend", finish);
 	setTimeout(finish, 300);
 }
@@ -337,13 +357,6 @@ async function loadAndRenderCards() {
 	});
 }
 
-// run on DOM ready
-if (document.readyState === "loading") {
-	document.addEventListener("DOMContentLoaded", loadAndRenderCards);
-} else {
-	loadAndRenderCards();
-}
-
 // ----------------------------------------------------------------------
 // Publications injection script
 // ----------------------------------------------------------------------
@@ -394,10 +407,102 @@ async function loadAndRenderPublications() {
 	}
 }
 
-if (document.readyState === "loading") {
-	document.addEventListener("DOMContentLoaded", loadAndRenderPublications);
+// A cosine ease gives section jumps a gentle start and finish.
+let sectionScrollFrame = null
+const reducedScrollMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+function stopSectionScroll() {
+	if (sectionScrollFrame !== null) cancelAnimationFrame(sectionScrollFrame)
+	sectionScrollFrame = null
+	document.documentElement.classList.remove('anchor-animating')
+}
+function scrollToSection(target) {
+	stopSectionScroll()
+	const start = window.scrollY
+	const destination = Math.max(0, Math.min(
+		start + target.getBoundingClientRect().top - headerBar.getBoundingClientRect().height,
+		document.documentElement.scrollHeight - window.innerHeight
+	))
+	const distance = destination - start
+	// Longer journeys get more time, without making nearby links feel sluggish.
+	const duration = Math.min(1200, Math.max(700, Math.abs(distance) * 0.3))
+	document.documentElement.classList.add('anchor-animating')
+	if (reducedScrollMotion.matches || Math.abs(distance) < 1) {
+		window.scrollTo({ top: destination, behavior: 'auto' })
+		stopSectionScroll()
+		return
+	}
+	let startedAt
+	function step(now) {
+		if (startedAt === undefined) startedAt = now
+		const progress = Math.min(1, (now - startedAt) / duration)
+		const eased = (1 - Math.cos(Math.PI * progress)) / 2
+		window.scrollTo({ top: start + distance * eased, behavior: 'auto' })
+		if (progress < 1) sectionScrollFrame = requestAnimationFrame(step)
+		else stopSectionScroll()
+	}
+	sectionScrollFrame = requestAnimationFrame(step)
+}
+reducedScrollMotion.addEventListener('change', stopSectionScroll)
+
+// Keep an explicitly selected anchor stable while initial content/fonts settle.
+// Manual navigation cancels correction so late responses cannot pull readers back.
+let pendingAnchor = location.hash
+let initialLayoutReady = false
+const cancelAnchorCorrection = () => {
+	pendingAnchor = ''
+	stopSectionScroll()
+}
+window.addEventListener('wheel', cancelAnchorCorrection, { passive: true })
+window.addEventListener('touchstart', cancelAnchorCorrection, { passive: true })
+window.addEventListener('pointerdown', cancelAnchorCorrection, { passive: true })
+window.addEventListener('keydown', (event) => {
+	if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) cancelAnchorCorrection()
+})
+document.addEventListener('click', (event) => {
+	const link = event.target.closest('a[href]')
+	if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || link.hasAttribute('download') || (link.target && link.target !== '_self')) return
+	const url = new URL(link.href, location.href)
+	if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search || !url.hash) return
+	let target
+	try { target = document.getElementById(decodeURIComponent(url.hash.slice(1))) } catch { return }
+	if (!target) return
+	event.preventDefault()
+	if (!initialLayoutReady) pendingAnchor = url.hash
+	if (location.hash !== url.hash) history.pushState(null, '', url.hash)
+	scrollToSection(target)
+})
+window.addEventListener('hashchange', () => {
+	if (!initialLayoutReady) pendingAnchor = location.hash
+})
+async function initializeContent() {
+	const containers = document.querySelectorAll('#journeyCards, #publicationsList')
+	containers.forEach((container) => container.classList.add('content-loading'))
+	await Promise.allSettled([
+		loadAndRenderCards(), loadAndRenderPublications(),
+		document.fonts ? document.fonts.ready : Promise.resolve()
+	])
+	containers.forEach((container) => container.classList.remove('content-loading'))
+	updateHeaderOffset()
+	requestAnimationFrame(() => {
+		initialLayoutReady = true
+		let target
+		try { target = document.getElementById(decodeURIComponent(pendingAnchor.slice(1))) } catch { return }
+		if (pendingAnchor && target) {
+			if (sectionScrollFrame !== null) {
+				scrollToSection(target)
+				return
+			}
+			// Instant correction, including browsers whose default is smooth.
+			document.documentElement.classList.add('anchor-correcting')
+			target.scrollIntoView({ block: 'start', behavior: 'auto' })
+			document.documentElement.classList.remove('anchor-correcting')
+		}
+	})
+}
+if (document.readyState === 'loading') {
+	document.addEventListener('DOMContentLoaded', initializeContent, { once: true })
 } else {
-	loadAndRenderPublications();
+	initializeContent()
 }
 
 // ----------------------------------------------------------------------

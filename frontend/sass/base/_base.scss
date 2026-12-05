@@ -23,7 +23,7 @@ html {
   // This defines what 1rem is
   font-size: 62.5%; //1 rem = 10px; 10px/16px = 62.5%
   scroll-behavior: smooth;
-  scroll-padding-top: 8rem; // offset for fixed header
+  scroll-padding-top: var(--header-height, 8rem);
 
   @include mixins.respond(tab-land) {
     // width < 1200?
@@ -33,7 +33,6 @@ html {
   @include mixins.respond(tab-port) {
     // width < 900?
     font-size: 56%; //1 rem =
-    scroll-padding-top: 10rem;
   }
 
   @include mixins.respond(big-desktop) {
@@ -98,4 +97,21 @@ textarea {
 }
 *::-webkit-scrollbar-thumb:hover {
   background-color: rgba(var(--theme-clr-primary-rgb), 0.65);
+}
+
+.content-loading {
+  min-height: 20rem;
+}
+
+html.anchor-correcting,
+html.anchor-animating {
+  scroll-behavior: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after, ::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
 }

@@ -28,7 +28,7 @@ html {
   scrollbar-color: rgba(var(--theme-clr-primary-rgb), 0.4) transparent;
   font-size: 62.5%;
   scroll-behavior: smooth;
-  scroll-padding-top: 8rem;
+  scroll-padding-top: var(--header-height, 8rem);
 }
 @media only screen and (max-width: 75em) {
   html {
@@ -38,7 +38,6 @@ html {
 @media only screen and (max-width: 56.25em) {
   html {
     font-size: 56%;
-    scroll-padding-top: 10rem;
   }
 }
 @media only screen and (min-width: 112.5em) {
@@ -105,6 +104,24 @@ textarea {
   background-color: rgba(var(--theme-clr-primary-rgb), 0.65);
 }
 
+.content-loading {
+  min-height: 20rem;
+}
+
+html.anchor-correcting,
+html.anchor-animating {
+  scroll-behavior: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after, ::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+}
 .heading-primary {
   font-size: 6rem;
   text-transform: uppercase;

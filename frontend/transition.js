@@ -1,6 +1,23 @@
 (function () {
   var SWITCH_KEY = 'page-switching';
-  var DURATION = 650;
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // CSS owns the duration; retain a fallback if transitionend is interrupted.
+  function afterTransition(callback) {
+    var style = getComputedStyle(overlay);
+    function milliseconds(value) {
+      return parseFloat(value) * (value.trim().endsWith('ms') ? 1 : 1000);
+    }
+    var duration = milliseconds(style.transitionDuration) + milliseconds(style.transitionDelay);
+    var timer;
+    function finish(event) {
+      if (event && (event.target !== overlay || event.propertyName !== 'transform')) return;
+      overlay.removeEventListener('transitionend', finish);
+      clearTimeout(timer);
+      callback();
+    }
+    overlay.addEventListener('transitionend', finish);
+    timer = setTimeout(finish, duration > 0 ? duration + 100 : 0);
+  }
 
   var root = document.documentElement; // gets page-switching-lock (hides scrollbar) while overlay covers the page
   var overlay = document.createElement('div');
@@ -23,9 +40,9 @@
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
         overlay.classList.add('page-transition-overlay--departing');
-        overlay.addEventListener('transitionend', function () {
+        afterTransition(function () {
           root.classList.remove('page-switching-lock');
-        }, { once: true });
+        });
       });
     });
   }
@@ -39,6 +56,10 @@
       var href = toggle.getAttribute('href');
       var dest = href.indexOf('version=pro') !== -1 ? 'index-pro.html' : 'index.html';
 
+      if (reducedMotion.matches) {
+        window.location.href = dest;
+        return;
+      }
       sessionStorage.setItem(SWITCH_KEY, '1');
 
       // Snap overlay back above the viewport with no animation, then slide it down
@@ -55,8 +76,7 @@
         navigated = true;
         window.location.href = dest;
       }
-      overlay.addEventListener('transitionend', goToPage, { once: true });
-      setTimeout(goToPage, DURATION + 100);
+      afterTransition(goToPage);
     });
   });
 }());
