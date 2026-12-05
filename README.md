@@ -8,6 +8,42 @@ Master's graduate in Computer Science at **Arizona State University**, with expe
 
 ---
 
+### Local development
+
+Install Node.js and npm, then run the setup script from the repository root:
+
+```sh
+./scripts/setup.sh    # macOS / Linux / Git Bash
+```
+
+```bat
+scripts\setup.bat
+```
+
+To update frontend and backend dependencies within their `package.json` version ranges and recompile Sass:
+
+```sh
+./scripts/update.sh   # macOS / Linux / Git Bash
+```
+
+```bat
+scripts\update.bat
+```
+
+Header, Hobbies, and Journey previews use generated WebP images with original-image fallbacks. Originals are preserved. After adding or replacing images, regenerate them with:
+
+```sh
+npm --prefix frontend run generate:images
+```
+
+The generator reads image paths from both Journey JSON files and the Hobbies list in `frontend/scripts/generate-images.cjs`. It creates 480px/960px previews (maximum height 640px) and larger detail images (within 1600×1200px), preserving proportions and never enlarging small originals. Generated assets and their manifest live in `frontend/assets/generated/`; commit these alongside the source changes. Journey modals request detail images only when opened. To change Hobbies images, update both the HTML fallback and the generator's Hobbies list and `data-image-preview` path.
+
+Updates can change both lockfiles and generated CSS. Review the changes and test the site before committing. These scripts do not deploy the site or Worker. See [the development guide](docs/how_to_dev.md) for local server and Worker configuration.
+
+Run the accessibility markup and interaction checks with `node frontend/scripts/check-accessibility.cjs`. Browser and screen-reader checks are listed in [the development guide](docs/how_to_dev.md#accessibility-checks).
+
+---
+
 ### Interests
 
 - Applied machine learning & data mining
