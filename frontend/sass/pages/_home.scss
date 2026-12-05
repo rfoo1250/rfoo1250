@@ -520,6 +520,36 @@
 }
 
 // ---------- Variables (tweak as needed) ----------
+html[data-version="pro"] .contact {
+  &__form-container {
+    background: var(--theme-clr-primary);
+    background-image:
+      radial-gradient(ellipse at bottom right, rgba(var(--theme-clr-primary-rgb), 0.35), var(--theme-clr-primary) 35%),
+      url(../assets/topographic-map-background/mint_green_topographic_background.jpg);
+    background-size: cover;
+    background-position: right bottom;
+    background-repeat: no-repeat;
+    color: #fff;
+  }
+  &__form-label { color: #fff; }
+  &__form-input {
+    background: #fff;
+    border-color: #fff;
+    &::placeholder { color: #666; opacity: 1; }
+  }
+  &__btn {
+    background: #fff;
+    color: #064e3b;
+    &:disabled { opacity: 0.7; cursor: wait; }
+  }
+  &__status:not(:empty) {
+    padding: 1rem 1.5rem;
+    background: #fff;
+    border-left: 4px solid currentColor;
+    border-radius: variables.$commonBorderRadius;
+  }
+}
+
 $journey-gap: 3.5rem;
 // $journey-gap: 1rem;
 $journey-card-padding: 3rem;

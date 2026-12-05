@@ -573,7 +573,7 @@ if (contactForm) {
 		} finally {
 			clearTimeout(timeout)
 			btn.disabled = false
-			btn.textContent = 'Submit'
+			btn.textContent = 'Send message'
 		}
 	})
 }

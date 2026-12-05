@@ -796,6 +796,40 @@ html.anchor-animating {
   background: none;
 }
 
+html[data-version=pro] .contact__form-container {
+  background: var(--theme-clr-primary);
+  background-image: radial-gradient(ellipse at bottom right, rgba(var(--theme-clr-primary-rgb), 0.35), var(--theme-clr-primary) 35%), url(../assets/topographic-map-background/mint_green_topographic_background.jpg);
+  background-size: cover;
+  background-position: right bottom;
+  background-repeat: no-repeat;
+  color: #fff;
+}
+html[data-version=pro] .contact__form-label {
+  color: #fff;
+}
+html[data-version=pro] .contact__form-input {
+  background: #fff;
+  border-color: #fff;
+}
+html[data-version=pro] .contact__form-input::placeholder {
+  color: #666;
+  opacity: 1;
+}
+html[data-version=pro] .contact__btn {
+  background: #fff;
+  color: #064e3b;
+}
+html[data-version=pro] .contact__btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+html[data-version=pro] .contact__status:not(:empty) {
+  padding: 1rem 1.5rem;
+  background: #fff;
+  border-left: 4px solid currentColor;
+  border-radius: 5px;
+}
+
 .journey .journey-card-action:focus:not(:focus-visible) {
   outline: none;
 }
