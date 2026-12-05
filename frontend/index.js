@@ -414,9 +414,12 @@ if (contactForm) {
 		btn.disabled = true
 		btn.textContent = 'Sending\u2026'
 
+		const controller = new AbortController()
+		const timeout = setTimeout(() => controller.abort(), 15000)
 		try {
 			const resp = await fetch(CONTACT_ENDPOINT, {
 				method: 'POST',
+				signal: controller.signal,
 				headers: { 'Content-Type': 'application/json' },
 				body: JSON.stringify({
 					name:    contactForm.querySelector('#name').value,
@@ -431,9 +434,12 @@ if (contactForm) {
 				contactForm.reset()
 			}
 			showFormMsg(resp.ok ? data.message : data.error, resp.ok)
-		} catch {
-			showFormMsg('Network error. Please try again.', false)
+		} catch (error) {
+			showFormMsg(error.name === 'AbortError'
+				? 'The request timed out. Delivery could not be confirmed. Please check before trying again.'
+				: 'Network error. Delivery could not be confirmed. Please check before trying again.', false)
 		} finally {
+			clearTimeout(timeout)
 			btn.disabled = false
 			btn.textContent = 'Submit'
 		}
