@@ -7,14 +7,17 @@
     "compile:scss": "sass sass/main.scss css/style.css --watch",
     "prefix:css": "postcss --use autoprefixer -b \"last 10 versions\" css/style.css -o css/style.css",
     "compress:css": "sass css/style.css css/style.css --style compressed",
-    "build": "npm-run-all prefix:css compress:css"
+    "build": "npm-run-all prefix:css compress:css",
+    "generate:header": "node scripts/generate-header-image.cjs",
+    "generate:images": "npm run generate:header && node scripts/generate-images.cjs"
   },
   "author": "",
   "license": "GPL-3.0",
   "devDependencies": {
     "autoprefixer": "^10.6.1",
-    "sass": "^1.106.1",
     "npm-run-all": "^4.1.5",
-    "postcss-cli": "^12.0.0"
+    "postcss-cli": "^12.0.0",
+    "sass": "^1.106.1",
+    "sharp": "^0.35.6"
   }
 }
