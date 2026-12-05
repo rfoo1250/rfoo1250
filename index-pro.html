@@ -22,9 +22,10 @@
 </head>
 
 <body>
+	<a class="skip-link" href="#main-content">Skip to content</a>
 	<header class="header">
 		<div class="header__content">
-			<div class="header__logo-container">
+			<a class="header__logo-container" href="./index-pro.html" aria-label="Rui Heng Foo — Home">
 				<div class="header__logo-img-cont">
 					<picture>
 						<source srcset="./frontend/assets/jpeg/headshot_header.webp" type="image/webp" />
@@ -32,11 +33,11 @@
 					</picture>
 				</div>
 				<span class="header__logo-sub">Rui Heng Foo</span>
-			</div>
+			</a>
 			
 			<a href="?version=normal" class="header__version-toggle" data-tooltip="Switch to Personal portfolio page">Professional</a>
 			
-			<div class="header__main">
+			<nav class="header__main" aria-label="Primary">
 				<ul class="header__links">
 					<li class="header__link-wrapper">
 						<a href="./index-pro.html" class="header__link"> Home </a>
@@ -53,14 +54,14 @@
 						<a href="./index-pro.html#contact" class="header__link"> Contact </a>
 					</li>
 				</ul>
-				<div class="header__main-ham-menu-cont">
-					<img src="./frontend/assets/svg/ham-menu.svg" alt="hamburger menu" class="header__main-ham-menu" />
-					<img src="./frontend/assets/svg/ham-menu-close.svg" alt="hamburger menu close"
+				<button type="button" class="header__main-ham-menu-cont" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation">
+					<img src="./frontend/assets/svg/ham-menu.svg" alt="" aria-hidden="true" class="header__main-ham-menu" />
+					<img src="./frontend/assets/svg/ham-menu-close.svg" alt="" aria-hidden="true"
 						class="header__main-ham-menu-close d-none" />
-				</div>
-			</div>
+				</button>
+			</nav>
 		</div>
-		<div class="header__sm-menu">
+		<nav id="mobile-navigation" class="header__sm-menu" aria-label="Mobile">
 			<div class="header__sm-menu-content">
 				<ul class="header__sm-menu-links">
 					<li class="header__sm-menu-link">
@@ -80,8 +81,9 @@
 					</li>
 				</ul>
 			</div>
-		</div>
+		</nav>
 	</header>
+	<main id="main-content" tabindex="-1">
 	<section class="home-hero">
 		<div class="home-hero__content">
 			<h1 class="heading-primary">Hello, my name is Rui Heng!</h1>
@@ -210,9 +212,11 @@
 						Submit
 					</button>
 				</form>
+				<p id="contact-form-msg" class="contact__status" role="status" aria-live="polite" aria-atomic="true"></p>
 			</div>
 		</div>
 	</section>
+	</main>
 	<footer class="main-footer">
 		<div class="main-container">
 			<div class="main-footer__upper">
@@ -265,7 +269,7 @@
 		</div>
 	</footer>
 
-	<dialog id="journeyModal" class="journey-modal"></dialog>
+	<dialog id="journeyModal" class="journey-modal" aria-labelledby="journey-modal-title"></dialog>
 
 	<script src="./frontend/config.js"></script>
 	<script src="./frontend/config-pro.js"></script>

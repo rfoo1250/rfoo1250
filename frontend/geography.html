@@ -18,9 +18,10 @@
     />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="header">
       <div class="header__content">
-        <div class="header__logo-container">
+        <a class="header__logo-container" href="../index.html" aria-label="Rui Heng Foo — Home">
           <div class="header__logo-img-cont">
             <img
               src="./assets/jpeg/headshot_main.jpg"
@@ -29,8 +30,8 @@
             />
           </div>
           <span class="header__logo-sub">Rui Heng Foo</span>
-        </div>
-        <div class="header__main">
+        </a>
+        <nav class="header__main" aria-label="Primary">
           <ul class="header__links">
             <li class="header__link-wrapper">
               <a href="../index.html" class="header__link"> Home </a>
@@ -48,21 +49,21 @@
               <a href="../index.html#contact" class="header__link">Contact</a>
             </li>
           </ul>
-          <div class="header__main-ham-menu-cont">
+          <button type="button" class="header__main-ham-menu-cont" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation">
             <img
               src="./assets/svg/ham-menu.svg"
-              alt="hamburger menu"
+              alt="" aria-hidden="true"
               class="header__main-ham-menu"
             />
             <img
               src="./assets/svg/ham-menu-close.svg"
-              alt="hamburger menu close"
+              alt="" aria-hidden="true"
               class="header__main-ham-menu-close d-none"
             />
-          </div>
-        </div>
+          </button>
+        </nav>
       </div>
-      <div class="header__sm-menu">
+      <nav id="mobile-navigation" class="header__sm-menu" aria-label="Mobile">
         <div class="header__sm-menu-content">
           <ul class="header__sm-menu-links">
             <li class="header__sm-menu-link">
@@ -82,8 +83,9 @@
             </li>
           </ul>
         </div>
-      </div>
+      </nav>
     </header>
+    <main id="main-content" tabindex="-1">
     <section class="project-cs-hero">
       <div class="project-cs-hero__content">
         <h1 class="heading-primary">Geography</h1>
@@ -139,6 +141,7 @@
         </div>
       </div>
     </section>
+    </main>
     <footer class="main-footer">
       <div class="main-container">
         <div class="main-footer__upper">

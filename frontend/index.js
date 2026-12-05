@@ -23,37 +23,27 @@ const headerHamMenuCloseBtn = document.querySelector(
 )
 const headerSmallMenuLinks = document.querySelectorAll('.header__sm-menu-link')
 
+function setMenuOpen(open) {
+	smallMenu.classList.toggle('header__sm-menu--active', open)
+	hamMenuBtn.setAttribute('aria-expanded', String(open))
+	hamMenuBtn.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation')
+	headerHamMenuBtn.classList.toggle('d-none', open)
+	headerHamMenuCloseBtn.classList.toggle('d-none', !open)
+}
 hamMenuBtn.addEventListener('click', () => {
-	if (smallMenu.classList.contains('header__sm-menu--active')) {
-		smallMenu.classList.remove('header__sm-menu--active')
-	} else {
-		smallMenu.classList.add('header__sm-menu--active')
-	}
-	if (headerHamMenuBtn.classList.contains('d-none')) {
-		headerHamMenuBtn.classList.remove('d-none')
-		headerHamMenuCloseBtn.classList.add('d-none')
-	} else {
-		headerHamMenuBtn.classList.add('d-none')
-		headerHamMenuCloseBtn.classList.remove('d-none')
-	}
+	setMenuOpen(hamMenuBtn.getAttribute('aria-expanded') !== 'true')
+})
+document.querySelector('.header').addEventListener('keydown', (event) => {
+	if (event.key !== 'Escape' || hamMenuBtn.getAttribute('aria-expanded') !== 'true') return
+	setMenuOpen(false)
+	hamMenuBtn.focus()
 })
 
 for (let i = 0; i < headerSmallMenuLinks.length; i++) {
 	headerSmallMenuLinks[i].addEventListener('click', () => {
-		smallMenu.classList.remove('header__sm-menu--active')
-		headerHamMenuBtn.classList.remove('d-none')
-		headerHamMenuCloseBtn.classList.add('d-none')
+		setMenuOpen(false)
 	})
 }
-
-// ---
-const headerLogoContainer = document.querySelector('.header__logo-container')
-
-headerLogoContainer.addEventListener('click', (e) => {
-	if (e.target.closest('.header__version-toggle')) return;
-	// first nav link is always this page's own Home (differs per page/folder)
-	location.href = document.querySelector('.header__link').getAttribute('href')
-})
 
 // ----------------------------------------------------------------------
 // Journey injection script
@@ -194,12 +184,25 @@ const journeyModal = document.getElementById("journeyModal");
 function openJourneyModal(card) {
 	if (!journeyModal) return;
 	journeyModal.innerHTML = "";
+	const closeButton = document.createElement('button');
+	closeButton.type = 'button';
+	closeButton.className = 'journey-modal__close';
+	closeButton.textContent = '\u00d7';
+	closeButton.setAttribute('aria-label', 'Close card details');
+	closeButton.addEventListener('click', (event) => {
+		event.stopPropagation();
+		closeJourneyModal();
+	});
+	journeyModal.appendChild(closeButton);
+	const panel = document.createElement('div');
+	panel.className = 'journey-modal__panel';
+	journeyModal.appendChild(panel);
 
 	if (card.image) {
 		const media = document.createElement("div");
 		media.className = "journey-modal__media";
 		media.appendChild(createPreviewImage(card.image, card.imageAlt, true));
-		journeyModal.appendChild(media);
+		panel.appendChild(media);
 	}
 
 	const body = document.createElement("div");
@@ -207,6 +210,7 @@ function openJourneyModal(card) {
 
 	const title = document.createElement("h3");
 	title.className = "journey-modal__title";
+	title.id = 'journey-modal-title';
 	title.textContent = card.title || "Untitled";
 
 	const meta = buildMetaLine(card);
@@ -227,9 +231,10 @@ function openJourneyModal(card) {
 		body.appendChild(actions);
 	}
 
-	journeyModal.appendChild(body);
+	panel.appendChild(body);
 
 	journeyModal.showModal();
+	closeButton.focus({ preventScroll: true });
 	document.body.classList.add("modal-open");
 	// two rAFs: let the browser paint the just-opened (opacity:0) state
 	// before adding the class that transitions it to visible
@@ -458,6 +463,11 @@ window.addEventListener('pointerdown', cancelAnchorCorrection, { passive: true }
 window.addEventListener('keydown', (event) => {
 	if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) cancelAnchorCorrection()
 })
+function focusSection(target) {
+	const heading = target.querySelector('h1, h2') || target
+	if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1')
+	heading.focus({ preventScroll: true })
+}
 document.addEventListener('click', (event) => {
 	const link = event.target.closest('a[href]')
 	if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || link.hasAttribute('download') || (link.target && link.target !== '_self')) return
@@ -469,6 +479,7 @@ document.addEventListener('click', (event) => {
 	event.preventDefault()
 	if (!initialLayoutReady) pendingAnchor = url.hash
 	if (location.hash !== url.hash) history.pushState(null, '', url.hash)
+	focusSection(target)
 	scrollToSection(target)
 })
 window.addEventListener('hashchange', () => {
@@ -568,13 +579,7 @@ if (contactForm) {
 }
 
 function showFormMsg(msg, ok) {
-	let el = document.getElementById('contact-form-msg')
-	if (!el) {
-		el = document.createElement('p')
-		el.id = 'contact-form-msg'
-		el.style.cssText = 'margin-top:1.5rem;font-size:1.6rem;font-weight:600;text-align:right;'
-		document.querySelector('.contact__form-container').appendChild(el)
-	}
+	const el = document.getElementById('contact-form-msg')
 	el.textContent = msg
-	el.style.color = ok ? '#2ecc71' : '#e74c3c'
+	el.dataset.state = ok ? 'success' : 'error'
 }

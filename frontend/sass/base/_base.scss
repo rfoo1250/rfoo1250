@@ -65,13 +65,6 @@ li {
   list-style: none;
 }
 
-input:focus,
-button:focus,
-a:focus,
-textarea:focus {
-  outline: none;
-}
-
 button {
   border: none;
   cursor: pointer;
@@ -97,6 +90,30 @@ textarea {
 }
 *::-webkit-scrollbar-thumb:hover {
   background-color: rgba(var(--theme-clr-primary-rgb), 0.65);
+}
+
+// Two contrasting rings stay visible across light, dark, and accent backgrounds.
+:focus-visible:not(.journey-modal) {
+  outline: 3px solid #E9C46A;
+  outline-offset: 3px;
+  // Override component shadows only while keyboard focus is visible.
+  box-shadow: 0 0 0 3px #332006 !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 3000;
+  transform: translateY(-200%);
+  padding: 1rem 1.5rem;
+  background: #fff;
+  color: #222;
+  font-size: 1.8rem;
+
+  &:focus {
+    transform: translateY(0);
+  }
 }
 
 .content-loading {

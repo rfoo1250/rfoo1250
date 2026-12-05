@@ -70,13 +70,6 @@ li {
   list-style: none;
 }
 
-input:focus,
-button:focus,
-a:focus,
-textarea:focus {
-  outline: none;
-}
-
 button {
   border: none;
   cursor: pointer;
@@ -102,6 +95,27 @@ textarea {
 
 *::-webkit-scrollbar-thumb:hover {
   background-color: rgba(var(--theme-clr-primary-rgb), 0.65);
+}
+
+:focus-visible:not(.journey-modal) {
+  outline: 3px solid #E9C46A;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #332006 !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 3000;
+  transform: translateY(-200%);
+  padding: 1rem 1.5rem;
+  background: #fff;
+  color: #222;
+  font-size: 1.8rem;
+}
+.skip-link:focus {
+  transform: translateY(0);
 }
 
 .content-loading {
@@ -501,7 +515,7 @@ html.anchor-animating {
   background: rgba(0, 0, 0, 0);
   transition: background 200ms ease;
 }
-.resume-preview:hover .resume-preview__overlay {
+.resume-preview:hover .resume-preview__overlay, .resume-preview:focus-visible .resume-preview__overlay {
   background: rgba(0, 0, 0, 0.08);
 }
 .resume-preview__label {
@@ -514,7 +528,7 @@ html.anchor-animating {
   opacity: 0;
   transition: opacity 200ms ease;
 }
-.resume-preview:hover .resume-preview__label {
+.resume-preview:hover .resume-preview__label, .resume-preview:focus-visible .resume-preview__label {
   opacity: 1;
 }
 
@@ -683,6 +697,20 @@ html.anchor-animating {
     margin-bottom: 3rem;
   }
 }
+.contact__status {
+  font-size: 1.6rem;
+  font-weight: 600;
+  text-align: right;
+}
+.contact__status:not(:empty) {
+  margin-top: 1.5rem;
+}
+.contact__status[data-state=success] {
+  color: #23643d;
+}
+.contact__status[data-state=error] {
+  color: #9c2626;
+}
 .contact__form-label {
   color: #666;
   font-size: 1.4rem;
@@ -768,6 +796,9 @@ html.anchor-animating {
   background: none;
 }
 
+.journey .journey-card-action:focus:not(:focus-visible) {
+  outline: none;
+}
 .journey {
   background: linear-gradient(to right, rgba(var(--theme-clr-primary-rgb), 0.8), rgba(var(--theme-clr-primary-rgb), 0.8)), url(../assets/topographic-map-background/mint_green_topographic_background.jpg);
   background-size: cover;
@@ -951,21 +982,49 @@ html.anchor-animating {
   background: rgba(255, 255, 255, 0.02);
 }
 
+.journey-modal__close {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  width: 48px;
+  height: 48px;
+  background: transparent;
+  color: #fff;
+  font-size: 40px;
+  line-height: 1;
+  border-radius: 4px;
+}
+.journey-modal:focus {
+  outline: none;
+}
 .journey-modal {
   position: fixed;
   inset: 0;
-  margin: auto;
+  margin: 0;
   border: none;
-  border-radius: 12px;
-  padding: 0;
-  width: 90vw;
-  max-width: 65rem;
-  max-height: 85vh;
-  overflow-y: auto;
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  padding: max(76px, env(safe-area-inset-top) + 60px) 0 24px;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  background: transparent;
   opacity: 0;
   transition: opacity 200ms ease;
+}
+.journey-modal[open] {
+  display: grid;
+  place-items: center;
+}
+.journey-modal__panel {
+  width: 90vw;
+  max-width: 65rem;
+  max-height: min(85vh, 100vh - max(76px, env(safe-area-inset-top) + 60px) - 24px);
+  max-height: min(85dvh, 100dvh - max(76px, env(safe-area-inset-top) + 60px) - 24px);
+  overflow-y: auto;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
 }
 .journey-modal.is-visible {
   opacity: 1;
@@ -1026,7 +1085,7 @@ html.anchor-animating {
   margin-top: 2rem;
 }
 @media only screen and (max-width: 37.5em) {
-  .journey-modal {
+  .journey-modal__panel {
     width: 92vw;
   }
   .journey-modal__body {
@@ -1205,6 +1264,7 @@ html.anchor-animating {
 }
 .header__main-ham-menu-cont {
   display: none;
+  background: transparent;
   width: 3rem;
   flex-shrink: 0;
   padding: 2.2rem 0;
