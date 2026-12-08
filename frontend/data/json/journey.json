@@ -1,5 +1,16 @@
 [
     {
+        "id": "pytorchfire-contribution",
+        "title": "My Code Is Now in PyTorchFire!",
+        "excerpt": "Some code I wrote back as a Research Aide at DMML is now part of PyTorchFire, a wildfire simulation library that has a paper written on it! I forked the repo and added temperature and SB40 fuel factors to the fire model. Zeyu, the main author contacted me and was delighted to have it, so I opened a PR and it shipped in v1.2.0.",
+        "date": "2026-12-04",
+        "meta": null,
+        "image": "frontend/assets/gif/pytorchfire-calibration-after.gif",
+        "imageAlt": "PyTorchFire wildfire simulation after parameter calibration",
+        "imageCredit": "GIF: PyTorchFire © 2024 Zeyu Xia, MIT License",
+        "url": "https://github.com/xiazeyu/PyTorchFire/releases/tag/v1.2.0"
+    },
+    {
         "id": "rooftop-energy-first-automation-workshop",
         "title": "First Automation Workshop: Rooftop Energy x Dyna",
         "excerpt": "Had a great time at my first automation workshop for Rooftop Energy x Dyna! I led a team of 3 in using Claude Code to automate our daily workflows, so the work gets done faster with less manual effort and less to keep in our heads.",

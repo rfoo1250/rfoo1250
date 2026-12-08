@@ -1,5 +1,16 @@
 [
     {
+        "id": "pytorchfire-contribution",
+        "title": "Open-Source Contributor to PyTorchFire",
+        "excerpt": "Added temperature and SB40 fuel-model factors to the WildfireModel in PyTorchFire, the GPU-accelerated wildfire simulation library behind a published research paper. Extracted the logic from my Research Aide work at DMML and worked with the lead author to merge it upstream. It shipped in v1.2.0.",
+        "date": "2026-12-04",
+        "meta": null,
+        "image": "frontend/assets/gif/pytorchfire-calibration-after.gif",
+        "imageAlt": "PyTorchFire wildfire simulation after parameter calibration",
+        "imageCredit": "GIF: PyTorchFire © 2024 Zeyu Xia, MIT License",
+        "url": "https://github.com/xiazeyu/PyTorchFire/releases/tag/v1.2.0"
+    },
+    {
         "id": "rooftop-energy-first-automation-workshop",
         "title": "Rooftop Energy x Dyna Automation Workshop",
         "excerpt": "Led a team of 3 at my first automation workshop, using Claude Code to automate our daily workflows and cut down on manual work.",
