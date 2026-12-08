@@ -1116,6 +1116,11 @@ html[data-version=pro] .contact__status:not(:empty) {
   color: #555;
   white-space: pre-line;
 }
+.journey-modal__credit {
+  margin: 1rem 0 0 0;
+  font-size: 1.2rem;
+  color: #999;
+}
 .journey-modal__actions {
   margin-top: 2rem;
 }

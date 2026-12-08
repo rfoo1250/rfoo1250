@@ -15,7 +15,8 @@ async function main() {
   const sources = new Set(hobbies);
   for (const name of ['journey', 'journey-pro']) {
     const cards = JSON.parse(await fs.readFile(path.join(root, `frontend/data/json/${name}.json`), 'utf8'));
-    cards.forEach(card => { if (card.image) sources.add(card.image); });
+    // GIFs stay original so they keep animating.
+    cards.forEach(card => { if (card.image && !card.image.endsWith('.gif')) sources.add(card.image); });
   }
   await fs.mkdir(path.join(root, output), { recursive: true });
   const manifest = {};

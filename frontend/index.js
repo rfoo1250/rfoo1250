@@ -234,6 +234,14 @@ function openJourneyModal(card) {
 	body.appendChild(meta);
 	body.appendChild(excerpt);
 
+	// Optional per-card image attribution, shown only in the details view.
+	if (card.image && card.imageCredit) {
+		const credit = document.createElement("p");
+		credit.className = "journey-modal__credit";
+		credit.textContent = card.imageCredit;
+		body.appendChild(credit);
+	}
+
 	if (card.url) {
 		const actions = document.createElement("div");
 		actions.className = "journey-modal__actions";

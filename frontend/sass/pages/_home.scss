@@ -936,6 +936,12 @@ $journey-meta-size: 1.4rem;
     white-space: pre-line;
   }
 
+  &__credit {
+    margin: 1rem 0 0 0;
+    font-size: 1.2rem;
+    color: #999;
+  }
+
   &__actions {
     margin-top: 2rem;
   }
