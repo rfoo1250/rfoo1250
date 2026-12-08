@@ -91,6 +91,15 @@ function createPreviewImage(source, alt, detail = false) {
 	const picture = document.createElement('picture')
 	const variants = window.IMAGE_VARIANTS && window.IMAGE_VARIANTS[source]
 	const img = document.createElement('img')
+	// Let CSS fit the image to its slot while keeping the rounded image bounds.
+	const setPreviewAspect = (width, height) => {
+		if (!detail && width > 0 && height > 0) {
+			img.style.setProperty('--preview-aspect', width / height)
+		}
+	}
+	if (!variants && !detail) {
+		img.addEventListener('load', () => setPreviewAspect(img.naturalWidth, img.naturalHeight))
+	}
 	if (variants) {
 		const webp = document.createElement('source')
 		webp.type = 'image/webp'
@@ -101,6 +110,7 @@ function createPreviewImage(source, alt, detail = false) {
 		const dimensions = detail ? variants.detail : variants.previews[0]
 		img.width = dimensions.width
 		img.height = dimensions.height
+		setPreviewAspect(dimensions.width, dimensions.height)
 	}
 	img.src = source
 	img.alt = alt || ''

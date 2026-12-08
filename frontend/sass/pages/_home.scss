@@ -705,19 +705,18 @@ $journey-meta-size: 1.4rem;
       min-height: 0; // else a tall image grows the slot past 16:9
       position: relative;
 
-      // Absolute so max-height: 100% resolves against the slot in every engine
-      // (Safari ignores % heights against an aspect-ratio height, and the image overflows).
-      // ponytail: max-* never upscales, so an image smaller than the slot shows at
-      // its own size; fine while thumbnails are small (~192px desktop, ~340px phone)
+      // Fit either image axis to the 16:9 slot, including enlargement. The image's
+      // aspect ratio comes from its metadata, so resize needs no JavaScript measurements.
+      // Keep the element itself fitted so rounded corners hug the image.
       img {
         position: absolute;
         inset: 0;
         margin: auto;
-        // Override HTML dimensions so max-* scales both axes proportionally.
-        width: auto;
+        width: min(100%, calc(100% * var(--preview-aspect, 1) / #{$journey-media-aspect}));
         height: auto;
         max-width: 100%;
         max-height: 100%;
+        object-fit: contain;
         border-radius: 8px;
       }
     }
